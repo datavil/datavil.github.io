@@ -283,6 +283,18 @@
       color: var(--ink);
     }
 
+    .badge-new {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #fff;
+    }
+
     .card-desc {
       font-size: 0.85rem;
       color: var(--ink-soft);
@@ -368,7 +380,7 @@
 <!-- ── HERO ── -->
 <section class="hero">
   <div class="hero-content">
-    <p class="hero-eyebrow">Python · Data · Visualization</p>
+    <p class="hero-eyebrow">Python · Rust · Data · Visualization</p>
     <h1 class="hero-title">
       Tools that make<br><em>data beautiful.</em>
     </h1>
@@ -390,6 +402,38 @@
   <div class="hero-side">
     <p class="section-label">Libraries</p>
     <div class="library-grid">
+
+      <!-- ggrust -->
+      <a href="https://ggrust.datavil.org" class="library-card">
+        <div class="card-top">
+          <div class="card-head">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="13" width="3.2" height="7" rx="1" fill="#0075ff" opacity="0.6"/>
+              <rect x="10.4" y="9" width="3.2" height="11" rx="1" fill="#00c2ff" opacity="0.85"/>
+              <rect x="16.8" y="5" width="3.2" height="15" rx="1" fill="#0075ff"/>
+              <polyline points="5.6,10 12,6 18.4,2.8" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="card-name">ggrust</div>
+          <span class="badge-new">New</span>
+          </div>
+          <span class="card-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          <svg class="ghost" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </span>
+        </div>
+        <div class="card-desc">
+          The Grammar of Graphics in Rust, for Python.
+        </div>
+        <div class="card-tags">
+          <span class="tag">visualization</span>
+          <span class="tag">rust</span>
+          <span class="tag">python</span>
+          <span class="tag">ggplot</span>
+          <span class="tag">polars</span>
+        </div>
+      </a>
 
       <!-- Cellestial -->
       <a href="https://cellestial.datavil.org" class="library-card">
