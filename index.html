@@ -14,20 +14,20 @@
   <meta property="og:site_name" content="Datavil">
   <meta property="og:title" content="Datavil — Python Data & Visualization Tools">
   <meta property="og:description" content="Open-source Python libraries for data science and visualization — built for performance, scale, and elegance.">
-  <meta property="og:image" content="https://datavil.org/datavil-logo.png">
-  <meta property="og:image:width" content="546">
-  <meta property="og:image:height" content="546">
+  <meta property="og:image" content="https://datavil.org/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Datavil logo">
 
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Datavil — Python Data & Visualization Tools">
   <meta name="twitter:description" content="Open-source Python libraries for data science and visualization — built for performance, scale, and elegance.">
-  <meta name="twitter:image" content="https://datavil.org/datavil-logo.png">
+  <meta name="twitter:image" content="https://datavil.org/og-image.png">
   <meta name="twitter:image:alt" content="Datavil logo">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="icon" type="image/svg+xml" href="datavil-logo.svg">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -41,6 +41,8 @@
       --accent-light: #b3e8ff;
       --accent-warm: #00c2ff;
       --rule: #e2dfd8;
+      --logo-python: #2485f1;
+      --logo-accent: #e4572e;
       --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
       --shadow-hover: 0 8px 32px rgba(0,0,0,0.10);
     }
@@ -318,6 +320,32 @@
       border: 1px solid var(--rule);
     }
 
+    /* ── BRAND (Data Village mark + wordmark) ── */
+    .brand, .footer-brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand-mark { width: 30px; height: 30px; flex: none; }
+    .brand-word {
+      font-family: 'Space Grotesk', 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 1.45rem;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .footer-brand { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+    .footer-brand-mark .brand-mark { width: 20px; height: 20px; }
+    .footer-brand-mark .brand-word { font-size: 1rem; }
+    .hero-brand {
+      position: absolute;
+      top: 1.8rem;
+      left: 6vw;
+      z-index: 2;
+    }
+
     /* ── FOOTER ── */
     footer {
       border-top: 1px solid var(--rule);
@@ -379,6 +407,7 @@
 
 <!-- ── HERO ── -->
 <section class="hero">
+  <a class="brand hero-brand" href="/" aria-label="Datavil home"><svg class="brand-mark" viewBox="0 0 120 120" aria-hidden="true"><path fill="currentColor" d="M12 104V78L26 64L40 78V104Z"/><path fill="var(--logo-python)" d="M46 104V56L60 42L74 56V104Z"/><path fill="var(--logo-accent)" d="M80 104V32L94 18L108 32V104Z"/></svg><span class="brand-word">datavil</span></a>
   <div class="hero-content">
     <p class="hero-eyebrow">Python · Rust · Data · Visualization</p>
     <h1 class="hero-title">
@@ -541,7 +570,10 @@
 
 <!-- ── FOOTER ── -->
 <footer>
-  <p class="footer-copy">© 2026 Datavil. Open source, Apache 2.0 licensed.</p>
+  <div class="footer-brand">
+    <a class="footer-brand-mark" href="/" aria-label="Datavil home"><svg class="brand-mark" viewBox="0 0 120 120" aria-hidden="true"><path fill="currentColor" d="M12 104V78L26 64L40 78V104Z"/><path fill="var(--logo-python)" d="M46 104V56L60 42L74 56V104Z"/><path fill="var(--logo-accent)" d="M80 104V32L94 18L108 32V104Z"/></svg><span class="brand-word">datavil</span></a>
+    <p class="footer-copy">© 2026 Datavil. Open source, Apache 2.0 licensed.</p>
+  </div>
   <div class="footer-links">
     <a href="contributors.html">Contributors</a>
     <a href="https://github.com/datavil" target="_blank" rel="noopener">GitHub</a>
