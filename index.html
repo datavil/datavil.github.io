@@ -27,552 +27,234 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="icon" type="image/svg+xml" href="datavil-logo.svg">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&family=Inter+Tight:wght@500;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --ink: #1a1a1a;
-      --ink-soft: #6b6b6b;
-      --ink-faint: #c4c4c4;
-      --bg: #f7f5f0;
-      --bg-card: #ffffff;
-      --accent: #0075ff;
-      --accent-light: #b3e8ff;
-      --accent-warm: #00c2ff;
-      --rule: #e2dfd8;
-      --logo-python: #2485f1;
-      --logo-accent: #e4572e;
-      --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
-      --shadow-hover: 0 8px 32px rgba(0,0,0,0.10);
+      --ink: #1a1a1a; --ink-soft: #6b6b6b; --ink-faint: #c4c4c4;
+      --bg: #f7f5f0; --bg-card: #ffffff; --accent: #0075ff; --rule: #e2dfd8;
+      --logo-python: #2485f1; --logo-accent: #e4572e;
+      --shadow: 0 1px 2px rgba(0,0,0,0.04); --shadow-hover: 0 12px 40px rgba(0,0,0,0.12);
+      --mono: 'DM Mono', monospace; --display: 'Inter Tight', 'DM Sans', sans-serif;
+      --pad: clamp(1.25rem, 5vw, 4.5rem);
     }
-
     html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--ink); overflow-x: hidden; transition: background .3s; }
+    a { color: inherit; }
 
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
+    /* ── NAV ── */
+    .nav { position: absolute; top: 0; left: 0; right: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 1.5rem var(--pad); }
+    .nav-links { display: flex; align-items: center; gap: 1.6rem; font: 500 .74rem var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .nav-links a { text-decoration: none; color: var(--ink-soft); transition: color .2s; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links .btn { letter-spacing: .12em; }
+
+    .brand { display: inline-flex; align-items: center; gap: .55rem; color: var(--ink); text-decoration: none; }
+    .brand-mark { width: 28px; height: 28px; flex: none; }
+    .brand-word { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.4rem; letter-spacing: -.03em; line-height: 1; }
 
     /* ── HERO ── */
-    .hero {
-      position: relative;
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      align-items: center;
-      gap: 4rem;
-      padding: 6rem 6vw 4rem;
-      overflow: hidden;
-    }
-
-    /* Subtle grid background */
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(circle, #c4c4c4 2px, transparent 2px);
-      background-size: 42px 42px;
-      opacity: 0.5;
-      z-index: 0;
-    }
-
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      max-width: 640px;
-    }
-
-    .hero-side {
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-eyebrow {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1.4rem;
-      opacity: 0;
-      animation: fadeUp 0.7s ease 0.1s forwards;
-    }
-
-    .hero-title {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2.6rem, 5vw, 4.6rem);
-      line-height: 1.05;
-      color: var(--ink);
-      margin-bottom: 1.6rem;
-      opacity: 0;
-      animation: fadeUp 0.7s ease 0.25s forwards;
-    }
-    .hero-title em {
-      font-style: italic;
-      color: var(--accent);
-    }
-
-    .hero-desc {
-      font-size: 1.15rem;
-      font-weight: 300;
-      color: var(--ink-soft);
-      line-height: 1.7;
-      max-width: 520px;
-      margin-bottom: 2.8rem;
-      opacity: 0;
-      animation: fadeUp 0.7s ease 0.4s forwards;
-    }
-
-    .hero-cta {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      opacity: 0;
-      animation: fadeUp 0.7s ease 0.55s forwards;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.6rem;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      text-decoration: none;
-      transition: all 0.2s ease;
-      cursor: pointer;
-    }
-    .btn-primary {
-      background: var(--ink);
-      color: #fff;
-    }
+    .hero { position: relative; min-height: 88vh; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: end; gap: 3rem; padding: 8rem var(--pad) 5rem; overflow: hidden; }
+    .hero > * { position: relative; z-index: 1; }
+    .eyebrow { font: 500 .74rem var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.4rem; }
+    .hero-title { font-family: var(--display); font-weight: 600; font-size: clamp(3rem, 7.4vw, 7rem); line-height: .95; letter-spacing: -.045em; margin-bottom: 1.8rem; }
+    .hero-title em { font-style: normal; color: var(--accent); }
+    .hero-desc { font-size: 1.12rem; font-weight: 300; line-height: 1.65; max-width: 34rem; margin-bottom: 2.4rem; }
+    .hero-cta { display: flex; gap: .8rem; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .72rem 1.4rem; border-radius: 99px; font-size: .88rem; font-weight: 500; text-decoration: none; transition: all .2s ease; }
+    .btn-primary { background: var(--ink); color: #fff; }
     .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
-    .btn-ghost {
-      background: transparent;
-      color: var(--ink);
-      border: 1.5px solid var(--ink-faint);
-    }
+    .btn-ghost { color: var(--ink); border: 1px solid var(--ink-faint); }
     .btn-ghost:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .nav-links .btn { padding: .5rem 1rem; font-size: .7rem; color: var(--ink); }
 
-    .section-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--ink-faint);
-      margin-bottom: 1.6rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-    .section-label::after {
-      content: '';
-      flex: 1;
-      max-width: 60px;
-      height: 1px;
-      background: var(--rule);
-    }
+    /* spec sheet, like the palette cards */
+    .spec { justify-self: end; width: min(100%, 360px); background: color-mix(in srgb, var(--bg-card) 88%, transparent); backdrop-filter: blur(6px); border: 1px solid var(--rule); border-radius: 14px; padding: 1.2rem 1.3rem; font-family: var(--mono); font-size: .72rem; }
+    .spec-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: .9rem; margin-bottom: .4rem; border-bottom: 2px solid var(--ink); }
+    .spec-row { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-bottom: 1px solid var(--rule); }
+    .spec-row:last-of-type { border-bottom: 0; }
+    .spec dt { color: var(--ink-soft); letter-spacing: .14em; text-transform: uppercase; }
+    .spec dd { font-family: 'DM Sans', sans-serif; font-size: .82rem; font-weight: 500; text-align: right; }
+    .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: .9rem; }
+    .swatches span { height: 34px; border-radius: 4px; border: 1px solid var(--rule); }
 
-    .library-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.1rem;
-    }
+    /* ── LIBRARIES ── */
+    .libraries { padding: 4.5rem var(--pad) 5rem; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; margin-bottom: 1.8rem; border-bottom: 1px solid var(--rule); }
+    .section-head h2 { font-family: var(--display); font-weight: 600; font-size: clamp(1.8rem, 3vw, 2.6rem); letter-spacing: -.03em; }
+    .section-label { font: 500 .72rem var(--mono); letter-spacing: .16em; text-transform: uppercase; }
 
-    .library-card {
-      background: var(--bg-card);
-      border: 1px solid #a8a39a;
-      border-radius: 12px;
-      padding: 1.4rem 1.6rem 1.2rem;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-      box-shadow: var(--shadow);
-      transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
-      position: relative;
-      overflow: hidden;
-      opacity: 0;
-      animation: fadeUp 0.7s ease forwards;
-    }
-    .library-card:nth-child(1) { animation-delay: 0.55s; }
-    .library-card:nth-child(2) { animation-delay: 0.7s; }
-    .library-card:nth-child(3) { animation-delay: 0.85s; }
-    .library-card:nth-child(4) { animation-delay: 1s; }
-    .library-card:nth-child(5) { animation-delay: 1.15s; }
-    .library-card:nth-child(6) { animation-delay: 1.3s; }
-    .library-card:hover {
-      box-shadow: var(--shadow-hover);
-      transform: translateY(-3px);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .card-head {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .card-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 8px;
-      background: #ffffff;
-      border: 1px solid var(--rule);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      flex-shrink: 0;
-    }
-    .card-icon svg,
-    .card-icon img {
-      width: 26px;
-      height: 26px;
-    }
-
-    .card-arrow {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid var(--rule);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--ink-faint);
-      transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-      overflow: hidden;
-      position: relative;
-      flex-shrink: 0;
-    }
-    .card-arrow svg {
-      width: 14px;
-      height: 14px;
-      transition: transform 0.35s cubic-bezier(.6,.04,.32,1);
-    }
-    .library-card:hover .card-arrow {
-      color: #fff;
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-    .library-card:hover .card-arrow svg {
-      transform: translate(120%, -120%);
-    }
-    .card-arrow svg.ghost {
-      position: absolute;
-      transform: translate(-120%, 120%);
-    }
-    .library-card:hover .card-arrow svg.ghost {
-      transform: translate(0, 0);
-    }
-
-    .card-name {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.3rem;
-      color: var(--ink);
-    }
-
-    .badge-new {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.62rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 0.15rem 0.5rem;
-      border-radius: 4px;
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .card-desc {
-      font-size: 0.85rem;
-      color: var(--ink-soft);
-      line-height: 1.5;
-      font-weight: 300;
-    }
-
-    .card-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-top: auto;
-    }
-    .tag {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.68rem;
-      padding: 0.2rem 0.6rem;
-      border-radius: 4px;
-      background: var(--bg);
-      color: var(--ink-soft);
-      border: 1px solid var(--rule);
-    }
-
-    /* ── BRAND (Data Village mark + wordmark) ── */
-    .brand, .footer-brand-mark {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .brand-mark { width: 30px; height: 30px; flex: none; }
-    .brand-word {
-      font-family: 'Space Grotesk', 'DM Sans', sans-serif;
-      font-weight: 600;
-      font-size: 1.45rem;
-      letter-spacing: -0.03em;
-      line-height: 1;
-    }
-    .footer-brand { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
-    .footer-brand-mark .brand-mark { width: 20px; height: 20px; }
-    .footer-brand-mark .brand-word { font-size: 1rem; }
-    .hero-brand {
-      position: absolute;
-      top: 1.8rem;
-      left: 6vw;
-      z-index: 2;
-    }
+    .library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
+    .library-card { position: relative; display: flex; flex-direction: column; gap: .7rem; min-height: 420px; padding: 1.1rem 1.2rem 1rem; background: var(--bg-card); border: 1px solid var(--rule); border-radius: 14px; text-decoration: none; box-shadow: var(--shadow); transition: box-shadow .25s, transform .25s, border-color .25s; }
+    .library-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-4px); border-color: var(--ink-faint); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; font: .72rem var(--mono); color: var(--ink-soft); }
+    .card-num b { color: var(--ink); font-weight: 500; }
+    .pill { font: 500 .6rem var(--mono); letter-spacing: .14em; text-transform: uppercase; padding: .22rem .6rem; border: 1px solid var(--ink-faint); border-radius: 99px; }
+    .pill-new { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .card-icon { width: 64px; height: 64px; margin: 1.2rem 0 .6rem; border-radius: 14px; background: #fff; border: 1px solid var(--rule); display: grid; place-items: center; }
+    .card-icon svg, .card-icon img { width: 42px; height: 42px; }
+    .card-name { font-family: var(--display); font-weight: 600; font-size: 1.7rem; letter-spacing: -.035em; line-height: 1; }
+    .card-slug { font: .7rem var(--mono); color: var(--ink-soft); margin-top: -.2rem; }
+    .card-desc { font-size: .86rem; font-weight: 300; line-height: 1.5; color: var(--ink-soft); }
+    .card-spec { margin-top: auto; border-top: 2px solid var(--ink); font-size: .72rem; }
+    .card-spec div { display: flex; justify-content: space-between; padding: .5rem 0; border-bottom: 1px solid var(--rule); }
+    .card-spec dt { font-family: var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+    .card-spec dd { font-weight: 500; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .tag { font: .64rem var(--mono); padding: .18rem .5rem; border-radius: 4px; background: var(--bg); color: var(--ink-soft); border: 1px solid var(--rule); }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; padding-top: .6rem; font: .66rem var(--mono); color: var(--ink-soft); }
+    .card-arrow { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--rule); display: grid; place-items: center; transition: all .25s; }
+    .card-arrow svg { width: 12px; height: 12px; transition: transform .3s; }
+    .library-card:hover .card-arrow { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .library-card:hover .card-arrow svg { transform: translate(1px, -1px); }
 
     /* ── FOOTER ── */
-    footer {
-      border-top: 1px solid var(--rule);
-      padding: 2.5rem 6vw;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    .footer-links {
-      display: flex;
-      gap: 1.5rem;
-    }
-    .footer-links a {
-      font-size: 0.82rem;
-      color: var(--ink-soft);
-      text-decoration: none;
-      font-family: 'DM Mono', monospace;
-      transition: color 0.2s;
-    }
+    footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin: 0 var(--pad); padding: 1.6rem 0 2.2rem; border-top: 1px solid var(--rule); font: .74rem var(--mono); color: var(--ink-soft); }
+    footer .brand-mark { width: 20px; height: 20px; }
+    footer .brand-word { font-size: 1rem; }
+    .footer-brand { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { text-decoration: none; }
     .footer-links a:hover { color: var(--accent); }
-    .footer-copy {
-      font-size: 0.78rem;
-      color: var(--ink-faint);
-      font-family: 'DM Mono', monospace;
-    }
 
-    /* ── ANIMATIONS ── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    /* ── MOTION ── */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    .hero-main > *, .spec, .library-card { animation: fadeUp .7s ease both; }
+    .hero-main > :nth-child(2) { animation-delay: .1s; }
+    .hero-main > :nth-child(3) { animation-delay: .2s; }
+    .hero-main > :nth-child(4), .spec { animation-delay: .3s; }
+    .library-card:nth-child(2) { animation-delay: .08s; }
+    .library-card:nth-child(3) { animation-delay: .16s; }
+    .library-card:nth-child(4) { animation-delay: .24s; }
+    .library-card:nth-child(5) { animation-delay: .32s; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
     @media (max-width: 960px) {
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 3rem;
-        padding: 5rem 6vw 4rem;
-      }
+      .hero { grid-template-columns: minmax(0, 1fr); min-height: auto; padding-top: 7rem; }
+      .spec { justify-self: start; }
     }
-
     @media (max-width: 600px) {
+      .nav-links a:not(.btn) { display: none; }
+      .hero canvas { opacity: .4; }
+      .library-card { min-height: 0; }
       footer { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
 <body>
 
-<!-- ── HERO ── -->
+<header class="nav">
+  <a class="brand" href="/" aria-label="Datavil home"><svg class="brand-mark" viewBox="0 0 120 120" aria-hidden="true"><path fill="currentColor" d="M12 104V78L26 64L40 78V104Z"/><path fill="var(--logo-python)" d="M46 104V56L60 42L74 56V104Z"/><path fill="var(--logo-accent)" d="M80 104V32L94 18L108 32V104Z"/></svg><span class="brand-word">datavil</span></a>
+  <nav class="nav-links">
+    <a href="#libraries">Libraries</a>
+    <a href="contributors.html">Contributors</a>
+    <a href="https://github.com/datavil" class="btn btn-ghost"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.230 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg> GitHub</a>
+  </nav>
+</header>
+
 <section class="hero">
-  <a class="brand hero-brand" href="/" aria-label="Datavil home"><svg class="brand-mark" viewBox="0 0 120 120" aria-hidden="true"><path fill="currentColor" d="M12 104V78L26 64L40 78V104Z"/><path fill="var(--logo-python)" d="M46 104V56L60 42L74 56V104Z"/><path fill="var(--logo-accent)" d="M80 104V32L94 18L108 32V104Z"/></svg><span class="brand-word">datavil</span></a>
-  <div class="hero-content">
-    <p class="hero-eyebrow">Python · Rust · Data · Visualization</p>
-    <h1 class="hero-title">
-      Tools that make<br><em>data beautiful.</em>
-    </h1>
-    <p class="hero-desc">
-      Datavil is a collection of open-source Python libraries for data science and visualization — built for performance, scale, and elegance.
-    </p>
+  <div class="hero-main">
+    <p class="eyebrow">Python · Rust · Data · Visualization</p>
+    <h1 class="hero-title">Tools that make<br><em>data beautiful.</em></h1>
+    <p class="hero-desc">Datavil is a collection of open-source Python libraries for data science and visualization — built for performance, scale, and elegance.</p>
     <div class="hero-cta">
-      <a href="https://github.com/datavil" class="btn btn-primary">
-        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-        GitHub
-      </a>
-      <a href="contributors.html" class="btn btn-ghost">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        Contributors
-      </a>
+      <a href="#libraries" class="btn btn-primary">Explore libraries</a>
+      <a href="contributors.html" class="btn btn-ghost">Contributors</a>
     </div>
   </div>
 
-  <div class="hero-side">
-    <p class="section-label">Libraries</p>
-    <div class="library-grid">
+  <dl class="spec" aria-label="Datavil at a glance">
+    <div class="spec-head"><span><b>datavil</b> / org</span><span class="pill">Open source</span></div>
+    <div class="spec-row"><dt>Libraries</dt><dd>05</dd></div>
+    <div class="spec-row"><dt>Built with</dt><dd>Python · Rust</dd></div>
+    <div class="spec-row"><dt>Focus</dt><dd>Grammar of Graphics</dd></div>
+    <div class="spec-row"><dt>License</dt><dd>Apache 2.0</dd></div>
+    <div class="swatches" aria-hidden="true"><span style="background:var(--s0)"></span><span style="background:var(--s1)"></span><span style="background:var(--s2)"></span><span style="background:var(--s3)"></span><span style="background:var(--s4)"></span></div>
+  </dl>
+</section>
 
-      <!-- ggrust -->
+<section class="libraries" id="libraries">
+  <div class="section-head">
+    <h2>Libraries</h2>
+    <span class="section-label">05 projects</span>
+  </div>
+  <div class="library-grid">
       <a href="https://ggrust.datavil.org" class="library-card">
-        <div class="card-top">
-          <div class="card-head">
-          <div class="card-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ggrust icon"><path d="M4 4v16h16" stroke="var(--ink)" stroke-width="1.6"/><path d="M7 17.5L19.5 6.5" stroke="var(--logo-accent)" stroke-width="1.8"/><circle cx="8.5" cy="13" r="1.5" fill="var(--logo-python)"/><circle cx="12" cy="15.8" r="1.5" fill="var(--logo-python)"/><circle cx="14.5" cy="8.6" r="1.5" fill="var(--logo-python)"/><circle cx="17.8" cy="11.8" r="1.5" fill="var(--logo-python)"/></svg>
-          </div>
-          <div class="card-name">ggrust</div>
-          <span class="badge-new">New</span>
-          </div>
-          <span class="card-arrow">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-          <svg class="ghost" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-        </span>
-        </div>
-        <div class="card-desc">
-          The Grammar of Graphics in Rust, for Python.
-        </div>
-        <div class="card-tags">
-          <span class="tag">visualization</span>
-          <span class="tag">rust</span>
-          <span class="tag">python</span>
-          <span class="tag">ggplot</span>
-          <span class="tag">polars</span>
-        </div>
+        <div class="card-top"><span class="card-num"><b>01</b>/05</span><span class="pill pill-new">New</span></div>
+        <div class="card-icon"><img src="https://ggrust.datavil.org/images/logo/ggrust-logo-light.svg" alt="ggrust logo"></div>
+        <h3 class="card-name">ggrust</h3>
+        <p class="card-slug">— datavil/ggrust</p>
+        <p class="card-desc">The Grammar of Graphics in Rust, for Python.</p>
+        <div class="card-tags"><span class="tag">visualization</span><span class="tag">ggplot</span><span class="tag">polars</span></div>
+        <dl class="card-spec">
+          <div><dt>Kind</dt><dd>Plotting</dd></div>
+          <div><dt>Stack</dt><dd>Rust · Python</dd></div>
+        </dl>
+        <div class="card-foot"><span>ggrust.datavil.org</span><span class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></div>
       </a>
 
-      <!-- ggtui -->
       <a href="https://github.com/datavil/ggtui" class="library-card">
-        <div class="card-top">
-          <div class="card-head">
-          <div class="card-icon">
-            <svg viewBox="6 14 108 92" role="img" aria-label="ggtui icon"><rect fill="var(--ink)" x="6" y="14.00" width="108" height="92.00" rx="18"/><path stroke="var(--bg)" d="M25 38L38 51L25 64" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><rect fill="var(--bg)" x="19.5" y="77.00" width="27" height="11.00" rx="2.5"/><rect fill="var(--bg)" x="57" y="65.60" width="12" height="22.40" rx="2.5"/><rect fill="var(--logo-python)" x="73" y="49.92" width="12" height="38.08" rx="2.5"/><rect fill="var(--logo-accent)" x="89" y="32.00" width="12" height="56.00" rx="2.5"/></svg>
-          </div>
-          <div class="card-name">ggtui</div>
-          <span class="badge-new">New</span>
-          </div>
-          <span class="card-arrow">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-          <svg class="ghost" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-        </span>
-        </div>
-        <div class="card-desc">
-          A terminal workspace for ggrust plots: console, plots with hover, data and help in one TUI.
-        </div>
-        <div class="card-tags">
-          <span class="tag">terminal</span>
-          <span class="tag">tui</span>
-          <span class="tag">python</span>
-          <span class="tag">ggrust</span>
-          <span class="tag">plots</span>
-        </div>
+        <div class="card-top"><span class="card-num"><b>02</b>/05</span><span class="pill pill-new">New</span></div>
+        <div class="card-icon"><svg viewBox="6 14 108 92" role="img" aria-label="ggtui icon"><rect fill="var(--ink)" x="6" y="14.00" width="108" height="92.00" rx="18"/><path stroke="var(--bg)" d="M25 38L38 51L25 64" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><rect fill="var(--bg)" x="19.5" y="77.00" width="27" height="11.00" rx="2.5"/><rect fill="var(--bg)" x="57" y="65.60" width="12" height="22.40" rx="2.5"/><rect fill="var(--logo-python)" x="73" y="49.92" width="12" height="38.08" rx="2.5"/><rect fill="var(--logo-accent)" x="89" y="32.00" width="12" height="56.00" rx="2.5"/></svg></div>
+        <h3 class="card-name">ggtui</h3>
+        <p class="card-slug">— datavil/ggtui</p>
+        <p class="card-desc">A terminal workspace for ggrust plots: console, plots with hover, data and help in one TUI.</p>
+        <div class="card-tags"><span class="tag">tui</span><span class="tag">ggrust</span><span class="tag">plots</span></div>
+        <dl class="card-spec">
+          <div><dt>Kind</dt><dd>Terminal UI</dd></div>
+          <div><dt>Stack</dt><dd>Python</dd></div>
+        </dl>
+        <div class="card-foot"><span>github.com/datavil/ggtui</span><span class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></div>
       </a>
 
-      <!-- Cellestial -->
       <a href="https://cellestial.datavil.org" class="library-card">
-        <div class="card-top">
-          <div class="card-head">
-          <div class="card-icon">
-            <svg viewBox="-0.7 5.4 109.4 109.4" role="img" aria-label="Cellestial icon"><circle fill="var(--logo-accent)" cx="87.4" cy="29.5" r="11.0"/><circle fill="var(--logo-accent)" cx="65.7" cy="19.4" r="13.0"/><circle fill="var(--logo-accent)" cx="40.1" cy="24.1" r="12.0"/><circle fill="var(--logo-python)" cx="22.8" cy="42.7" r="13.0"/><circle fill="var(--logo-python)" cx="19.9" cy="68.5" r="14.0"/><circle fill="var(--logo-python)" cx="33.1" cy="90.9" r="12.5"/><circle fill="var(--ink)" cx="55.7" cy="100.8" r="13.0"/><circle fill="var(--ink)" cx="78.6" cy="96.5" r="12.0"/><circle fill="var(--ink)" cx="93.2" cy="84.1" r="9.0"/></svg>
-          </div>
-          <div class="card-name">Cellestial</div>
-          </div>
-          <span class="card-arrow">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-          <svg class="ghost" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-        </span>
-        </div>
-        <div class="card-desc">
-          The Grammar of Graphics for single-cell omics.
-        </div>
-        <div class="card-tags">
-          <span class="tag">visualization</span>
-          <span class="tag">charts</span>
-          <span class="tag">python</span>
-          <span class="tag">single-cell omics</span>
-          <span class="tag">ggplot</span>
-        </div>
+        <div class="card-top"><span class="card-num"><b>03</b>/05</span><span class="pill">Library</span></div>
+        <div class="card-icon"><img src="cellestial-logo.svg" alt="Cellestial logo"></div>
+        <h3 class="card-name">Cellestial</h3>
+        <p class="card-slug">— datavil/cellestial</p>
+        <p class="card-desc">The Grammar of Graphics for single-cell omics.</p>
+        <div class="card-tags"><span class="tag">visualization</span><span class="tag">single-cell omics</span><span class="tag">ggplot</span></div>
+        <dl class="card-spec">
+          <div><dt>Kind</dt><dd>Single-cell</dd></div>
+          <div><dt>Stack</dt><dd>Python</dd></div>
+        </dl>
+        <div class="card-foot"><span>cellestial.datavil.org</span><span class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></div>
       </a>
 
-      <!-- Framex -->
       <a href="https://framex.datavil.org" class="library-card">
-        <div class="card-top">
-          <div class="card-head">
-          <div class="card-icon">
-            <svg viewBox="12 12 96 96" role="img" aria-label="Framex icon"><path fill="var(--ink)" transform="translate(60 60) rotate(-45)" d="M0 -5L-14.0 -19.0V-46L0 -60.0L14.0 -46V-19.0Z"/><path fill="var(--logo-accent)" transform="translate(60 60) rotate(45)" d="M0 -5L-14.0 -19.0V-46L0 -60.0L14.0 -46V-19.0Z"/><path fill="var(--ink)" transform="translate(60 60) rotate(135)" d="M0 -5L-14.0 -19.0V-46L0 -60.0L14.0 -46V-19.0Z"/><path fill="var(--logo-python)" transform="translate(60 60) rotate(225)" d="M0 -5L-14.0 -19.0V-46L0 -60.0L14.0 -46V-19.0Z"/></svg>
-          </div>
-          <div class="card-name">Framex</div>
-          </div>
-          <span class="card-arrow">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-          <svg class="ghost" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-        </span>
-        </div>
-        <div class="card-desc">
-          A light-weight dataset fetching library.
-        </div>
-        <div class="card-tags">
-          <span class="tag">datasets</span>
-          <span class="tag">light-weight</span>
-          <span class="tag">python</span>
-        </div>
+        <div class="card-top"><span class="card-num"><b>04</b>/05</span><span class="pill">Library</span></div>
+        <div class="card-icon"><img src="framex-mark.svg" alt="Framex logo"></div>
+        <h3 class="card-name">Framex</h3>
+        <p class="card-slug">— datavil/framex</p>
+        <p class="card-desc">A light-weight dataset fetching library.</p>
+        <div class="card-tags"><span class="tag">datasets</span><span class="tag">light-weight</span></div>
+        <dl class="card-spec">
+          <div><dt>Kind</dt><dd>Datasets</dd></div>
+          <div><dt>Stack</dt><dd>Python</dd></div>
+        </dl>
+        <div class="card-foot"><span>framex.datavil.org</span><span class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></div>
       </a>
 
-
-      <!-- Refman -->
       <a href="https://refman.datavil.org/" class="library-card">
-        <div class="card-top">
-          <div class="card-head">
-          <div class="card-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Refman icon"><path d="M6.5 3.5h7.5l4 4v13H6.5z" stroke="var(--ink)" stroke-width="1.6"/><path d="M14 3.5v4h4" stroke="var(--ink)" stroke-width="1.6"/><path d="M9 12h6.5M9 15h6.5M9 18h4" stroke="var(--ink)" stroke-width="1.4"/></svg>
-          </div>
-          <div class="card-name">Refman</div>
-          </div>
-          <span class="card-arrow">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-          <svg class="ghost" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-        </span>
-        </div>
-        <div class="card-desc">
-          A native macOS reference manager with AI-powered assistance.
-        </div>
-        <div class="card-tags">
-          <span class="tag">reference manager</span>
-          <span class="tag">macos</span>
-          <span class="tag">AI-powered</span>
-          <span class="tag">pdf</span>
-          <span class="tag">citations</span>
-        </div>
+        <div class="card-top"><span class="card-num"><b>05</b>/05</span><span class="pill">App</span></div>
+        <div class="card-icon"><img src="https://refman.datavil.org/assets/logo.svg" alt="Refman logo"></div>
+        <h3 class="card-name">Refman</h3>
+        <p class="card-slug">— datavil/refman</p>
+        <p class="card-desc">A native macOS reference manager with AI-powered assistance.</p>
+        <div class="card-tags"><span class="tag">pdf</span><span class="tag">citations</span><span class="tag">AI-powered</span></div>
+        <dl class="card-spec">
+          <div><dt>Kind</dt><dd>References</dd></div>
+          <div><dt>Stack</dt><dd>macOS</dd></div>
+        </dl>
+        <div class="card-foot"><span>refman.datavil.org</span><span class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></div>
       </a>
-
-    </div>
   </div>
 </section>
 
-<!-- ── FOOTER ── -->
 <footer>
   <div class="footer-brand">
-    <a class="footer-brand-mark" href="/" aria-label="Datavil home"><svg class="brand-mark" viewBox="0 0 120 120" aria-hidden="true"><path fill="currentColor" d="M12 104V78L26 64L40 78V104Z"/><path fill="var(--logo-python)" d="M46 104V56L60 42L74 56V104Z"/><path fill="var(--logo-accent)" d="M80 104V32L94 18L108 32V104Z"/></svg><span class="brand-word">datavil</span></a>
-    <p class="footer-copy">© 2026 Datavil. Open source, Apache 2.0 licensed.</p>
+    <a class="brand" href="/" aria-label="Datavil home"><svg class="brand-mark" viewBox="0 0 120 120" aria-hidden="true"><path fill="currentColor" d="M12 104V78L26 64L40 78V104Z"/><path fill="var(--logo-python)" d="M46 104V56L60 42L74 56V104Z"/><path fill="var(--logo-accent)" d="M80 104V32L94 18L108 32V104Z"/></svg><span class="brand-word">datavil</span></a>
+    <span>© 2026 Datavil. Open source, Apache 2.0 licensed.</span>
   </div>
   <div class="footer-links">
     <a href="contributors.html">Contributors</a>
@@ -580,19 +262,6 @@
   </div>
 </footer>
 
-<script>
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 80);
-        observer.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  reveals.forEach(el => observer.observe(el));
-</script>
-
+<script src="themes.js"></script>
 </body>
 </html>
