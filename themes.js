@@ -16,7 +16,7 @@
   style.textContent = `
     .btn-primary, .btn-primary:hover, .pill-new, .library-card:hover .card-arrow { color: var(--bg) }
     .hero-desc { color: var(--ink) }
-    .card-icon { --ink: #1a1a1a; --bg: #fff; --logo-python: #2485f1; --logo-accent: #e4572e }
+    .card-icon { --ink: #1a1a1a; --bg: #fff; --logo-python: #0161bd; --logo-accent: #ef6505 }
     .brand-mark { color: var(--logo-ink) }
     .theme-toggle { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
       background: transparent; color: var(--ink); border: 1px solid var(--ink-faint); transition: border-color .2s, transform .3s }
@@ -93,7 +93,7 @@
       '--accent': strong,
       '--s0': paper, '--s1': light, '--s2': mid, '--s3': strong, '--s4': ink,
       // brand colours stay fixed; dark themes use the dark-logo variant
-      '--logo-ink': dark ? '#f7f5f0' : '#1a1a1a', '--logo-python': dark ? '#3e95fe' : '#2485f1', '--logo-accent': dark ? '#f26b43' : '#e4572e',
+      '--logo-ink': dark ? '#f7f5f0' : '#1a1a1a', '--logo-python': dark ? '#047df1' : '#0161bd', '--logo-accent': dark ? '#ff772f' : '#ef6505',
     };
     for (const k in vars) s.setProperty(k, vars[k]);
     const meta = document.querySelector('meta[name=theme-color]');
