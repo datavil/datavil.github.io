@@ -84,7 +84,11 @@
     .section-head h2 { font-family: var(--display); font-weight: 600; font-size: clamp(1.8rem, 3vw, 2.6rem); letter-spacing: -.03em; }
     .section-label { font: 500 .72rem var(--mono); letter-spacing: .16em; text-transform: uppercase; }
 
-    .library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
+    /* five cards: one row, then balanced 3 + 2, then two columns, then one; never a lone wrapped card on wide screens */
+    .library-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+    @media (max-width: 1099px) { .library-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 719px) { .library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 479px) { .library-grid { grid-template-columns: minmax(0, 1fr); } }
     .library-card { position: relative; display: flex; flex-direction: column; gap: .7rem; min-height: 420px; padding: 1.1rem 1.2rem 1rem; background: var(--bg-card); border: 1px solid var(--rule); border-radius: 14px; text-decoration: none; box-shadow: var(--shadow); transition: box-shadow .25s, transform .25s, border-color .25s; }
     .library-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-4px); border-color: var(--ink-faint); }
     .card-top { display: flex; justify-content: space-between; align-items: center; font: .72rem var(--mono); color: var(--ink-soft); }
@@ -102,7 +106,12 @@
     .card-spec dd { font-weight: 500; }
     .card-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
     .tag { font: .64rem var(--mono); padding: .18rem .5rem; border-radius: 4px; background: var(--bg); color: var(--ink-soft); border: 1px solid var(--rule); }
-    .card-foot { display: flex; justify-content: space-between; align-items: center; padding-top: .6rem; font: .66rem var(--mono); color: var(--ink-soft); }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; gap: .25rem; padding-top: .6rem; font: .66rem var(--mono); color: var(--ink-soft); }
+    .card-foot > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .card-arrow { flex: none; }
+    /* in a narrow card the link text needs the room: drop the decorative arrow (the whole card is the link) */
+    .library-card { container-type: inline-size; }
+    @container (max-width: 225px) { .card-foot .card-arrow { display: none; } }
     .card-arrow { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--rule); display: grid; place-items: center; transition: all .25s; }
     .card-arrow svg { width: 12px; height: 12px; transition: transform .3s; }
     .library-card:hover .card-arrow { background: var(--accent); border-color: var(--accent); color: #fff; }
