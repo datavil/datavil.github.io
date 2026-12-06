@@ -96,6 +96,7 @@
       '--logo-ink': dark ? '#f7f5f0' : '#1a1a1a', '--logo-python': dark ? '#047df1' : '#0161bd', '--logo-accent': dark ? '#ff772f' : '#ef6505',
     };
     for (const k in vars) s.setProperty(k, vars[k]);
+    s.colorScheme = dark ? 'dark' : 'light';
     const meta = document.querySelector('meta[name=theme-color]');
     if (meta) meta.content = paper;
     draw();

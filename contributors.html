@@ -3,6 +3,24 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <script>
+          // Set the theme colours before the first paint, so a dark-mode visit never flashes light.
+          // Keep these values in step with the palette in themes.js, which takes over once it loads.
+          (() => {
+            let saved = null;
+            try { saved = localStorage.getItem('datavil-theme'); } catch {}
+            const dark = (saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+            const [paper, ink] = dark ? ['#0b0d1a', '#e6f7ff'] : ['#f8f2fc', '#24133f'];
+            const mix = p => `color-mix(in srgb, ${ink} ${p}%, ${paper})`;
+            const s = document.documentElement.style;
+            s.colorScheme = dark ? 'dark' : 'light';
+            s.setProperty('--bg', paper); s.setProperty('--ink', ink);
+            s.setProperty('--ink-soft', mix(70)); s.setProperty('--ink-faint', mix(30)); s.setProperty('--rule', mix(18));
+            s.setProperty('--bg-card', dark ? '#141830' : `color-mix(in srgb, #fff 70%, ${paper})`);
+            const meta = document.querySelector('meta[name=theme-color]');
+            if (meta) meta.content = paper;
+          })();
+        </script>
         <title>Contributors — Datavil</title>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="icon" type="image/svg+xml" href="datavil-logo.svg" />
